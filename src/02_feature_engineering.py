@@ -7,7 +7,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.model_selection import GroupShuffleSplit
 
 ROOT = Path(__file__).resolve().parent.parent
-CLEANED_PATH = ROOT / "data" / "processed" / "quantum_patents_cleaned (10).csv"
+CLEANED_PATH = ROOT / "data" / "processed" / "quantum_patents_cleaned.csv"
 FEATURES_DIR = ROOT / "data" / "processed" / "features" / "classification"
 
 
@@ -15,12 +15,16 @@ def main():
     df = pd.read_csv(CLEANED_PATH)
     print(df.shape)
 
-    print(df["sector"].value_counts(dropna=False))
+    # ---- Target is macro_sector (5 classes), not sector (7 classes) ----
+    # sector is kept only for descriptive analysis/reporting; macro_sector
+    # merges the smallest sector classes together since a classifier can't
+    # learn from as few as 62-93 training examples.
+    print(df["macro_sector"].value_counts(dropna=False))
 
-    model_df = df[df["sector"].str.lower().str.strip() != "other/general"].reset_index(drop=True)
-    unspecified_df = df[df["sector"].str.lower().str.strip() == "other/general"].reset_index(drop=True)
+    model_df = df[df["macro_sector"] != "Other / Unclassified"].reset_index(drop=True)
+    unspecified_df = df[df["macro_sector"] == "Other / Unclassified"].reset_index(drop=True)
 
-    print("\nModeling rows:", len(model_df), " | Other/general rows:", len(unspecified_df))
+    print("\nModeling rows:", len(model_df), " | Other/Unclassified rows:", len(unspecified_df))
 
     before = len(model_df)
     model_df = model_df.dropna(subset=["clean_abstract"]).reset_index(drop=True)
@@ -41,8 +45,8 @@ def main():
     test_df = model_df.iloc[test_idx].reset_index(drop=True)
 
     print("Train:", len(train_df), " | Test:", len(test_df))
-    print("\nSector distribution in train:")
-    print(train_df["sector"].value_counts())
+    print("\nmacro_sector distribution in train:")
+    print(train_df["macro_sector"].value_counts())
 
 
     vectorizer = TfidfVectorizer(
@@ -66,8 +70,10 @@ def main():
     sparse.save_npz(FEATURES_DIR / "X_test_tfidf.npz", X_test)
     joblib.dump(vectorizer, FEATURES_DIR / "tfidf_vectorizer.joblib")
 
-    train_df[["publication_number", "sector"]].to_csv(FEATURES_DIR / "y_train.csv", index=False)
-    test_df[["publication_number", "sector"]].to_csv(FEATURES_DIR / "y_test.csv", index=False)
+    # macro_sector is the actual classification target; sector (7-class,
+    # more detailed) is included alongside it for reporting/EDA only.
+    train_df[["publication_number", "macro_sector", "sector"]].to_csv(FEATURES_DIR / "y_train.csv", index=False)
+    test_df[["publication_number", "macro_sector", "sector"]].to_csv(FEATURES_DIR / "y_test.csv", index=False)
 
     print(f"\nSaved TF-IDF matrices, vectorizer, and labels -> {FEATURES_DIR}")
 

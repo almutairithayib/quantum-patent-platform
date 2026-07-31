@@ -22,6 +22,8 @@ def main():
     print("Explained variance ratio (100 components):", svd.explained_variance_ratio_.sum())
 
     # ---- Save SVD-reduced outputs ----
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
     np.save(OUTPUT_DIR / "X_train_svd100.npy", X_train_svd)
     np.save(OUTPUT_DIR / "X_test_svd100.npy", X_test_svd)
     joblib.dump(svd, OUTPUT_DIR / "svd_100.joblib")

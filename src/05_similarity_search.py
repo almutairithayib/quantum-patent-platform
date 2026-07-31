@@ -1,12 +1,32 @@
+"""
+Similarity search for the Quantum Patent Intelligence Platform.
+
+Given a new patent's title + abstract, returns the top-N most similar
+patents in the whole corpus (cosine similarity over TF-IDF vectors).
+Not part of the numbered clean/feature/reduce pipeline -- this is used
+directly by the "similar patents" feature at prediction time.
+
+Run:
+    python src/05_similarity_search.py
+
+Input:  data/processed/quantum_patents_cleaned.csv
+        data/processed/features/classification/tfidf_vectorizer.joblib
+"""
 import re
+from pathlib import Path
+
+import joblib
 import numpy as np
 import pandas as pd
-import joblib
-from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
+from sklearn.metrics.pairwise import cosine_similarity
 
-_df = pd.read_csv("data/processed/quantum_patents_cleaned.csv")
-_vectorizer = joblib.load("data/processed/features/classification/tfidf_vectorizer.joblib")
+ROOT = Path(__file__).resolve().parent.parent
+CLEANED_PATH = ROOT / "data" / "processed" / "quantum_patents_cleaned.csv"
+VECTORIZER_PATH = ROOT / "data" / "processed" / "features" / "classification" / "tfidf_vectorizer.joblib"
+
+_df = pd.read_csv(CLEANED_PATH)
+_vectorizer = joblib.load(VECTORIZER_PATH)
 
 _df["text_for_model"] = (
     _df["title"].fillna("") + " " + _df["clean_abstract"].fillna("")
@@ -16,9 +36,9 @@ _X_all = _vectorizer.transform(_df["text_for_model"])
 
 
 def _clean_text(text):
+    # must match clean_text() in src/01_clean_data.py exactly
     text = text.lower()
-    text = re.sub(r'[^\w\s]', ' ', text)
-    text = re.sub(r'\s+', ' ', text).strip()
+    text = re.sub(r'[^a-z\s]', ' ', text)
     words = [w for w in text.split() if w not in ENGLISH_STOP_WORDS]
     return ' '.join(words)
 
@@ -36,6 +56,7 @@ def get_similar_patents(title, abstract, top_n=5):
     results = _df.iloc[top_idx][["publication_number", "title", "company"]].copy()
     results["similarity"] = (sims[top_idx] * 100).round(1).astype(str) + "%"
     return results.reset_index(drop=True)
+
 
 if __name__ == "__main__":
     result = get_similar_patents(
