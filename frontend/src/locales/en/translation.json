@@ -1,0 +1,50 @@
+{
+  "navbar": {
+    "dashboard": "Dashboard",
+    "analyze": "Analyze",
+    "explorer": "Explorer",
+    "about": "About",
+    "persona": "Persona",
+    "language": "Language",
+    "investor": "Investor",
+    "government": "Government",
+    "researcher": "Researcher"
+  },
+  "dashboard": {
+    "title": "Quantum Patent Intelligence",
+    "subtitle": "Unlock insights from the rapidly evolving quantum technology landscape. Our AI-powered platform analyzes, classifies, and clusters patents with precision.",
+    "analyze_title": "Analyze Patent",
+    "analyze_desc": "Input a patent title and abstract to instantly classify its sector and find similar existing patents in our corpus.",
+    "analyze_btn": "Start Analysis",
+    "explorer_title": "Patent Explorer",
+    "explorer_desc": "Navigate the quantum landscape through interactive 2D cluster maps. Discover trends and hidden relationships.",
+    "explorer_btn": "Open Explorer"
+  },
+  "analyze": {
+    "title": "Patent Analysis",
+    "subtitle": "Classify and find similar quantum patents.",
+    "input_data": "Input Data",
+    "patent_title": "Patent Title",
+    "abstract": "Abstract",
+    "analyze_btn": "Analyze Patent",
+    "analyzing": "Analyzing...",
+    "processing": "Processing NLP pipeline...",
+    "placeholder": "Submit a patent to see AI-powered insights here.",
+    "top_predictions": "Top Sector Predictions",
+    "explainability": "Explainability Analysis",
+    "ai_summary": "AI Summary",
+    "keywords": "Influential Keywords",
+    "similar_patents": "Similar Patents Found",
+    "patent_id": "Patent ID",
+    "company": "Company",
+    "similarity": "Similarity",
+    "persona_insights": "Contextual Insights",
+    "trl": "Technology Readiness (TRL)",
+    "market_potential": "Market Potential",
+    "value_prop": "Value Proposition",
+    "strategic_alignment": "Strategic Alignment",
+    "regulatory_impact": "Regulatory Impact",
+    "ipc_codes": "IPC Classifications",
+    "prior_art": "Prior Art Notes"
+  }
+}
