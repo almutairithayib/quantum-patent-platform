@@ -1,0 +1,28 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Data and model artifacts (optional if you want to track them)
+# Uncomment if you want to upload large/generated artifacts
+# data/processed/
+# models/
+
+# Node/Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
