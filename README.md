@@ -81,4 +81,4 @@ The same invention is often filed as a separate patent in multiple countries/off
 
 - `macro_sector` is still imbalanced after merging (~20:1) — use Macro F1, not plain Accuracy.
 - ~735 rows get dropped in `02_feature_engineering.py` for having no usable cleaned text (mostly non-English abstracts, e.g. Chinese-language patents) — the pipeline is English-only.
-- ~1,964 rows have `macro_sector == "Other / Unclassified"` (no CPC code could be mapped, or the code isn't in the sector dictionary yet) — excluded from classifier train/test, still usable for similarity search (see `unclassified_reason` for which case it is).
+- ~1,964 rows have `macro_sector == "Other / Unclassified"` (no CPC code could be mapped, or the code isn't in the sector dictionary yet) — excluded from classifier train/test, still usable for similarity search (see `unclassified_reason` for which case it is)..
