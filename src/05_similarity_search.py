@@ -23,9 +23,20 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 ROOT = Path(__file__).resolve().parent.parent
 CLEANED_PATH = ROOT / "data" / "processed" / "quantum_patents_cleaned.csv"
-VECTORIZER_PATH = ROOT / "data" / "processed" / "features" / "classification" / "tfidf_vectorizer.joblib"
+# The fitted vectorizer lives in models/. 02_feature_engineering.py also writes a
+# copy into features/classification/, so fall back to that if models/ is missing.
+VECTORIZER_PATH = ROOT / "models" / "tfidf_vectorizer.joblib"
+if not VECTORIZER_PATH.exists():
+    VECTORIZER_PATH = ROOT / "data" / "processed" / "features" / "classification" / "tfidf_vectorizer.joblib"
 
 _df = pd.read_csv(CLEANED_PATH)
+
+# Search only over rows with usable cleaned text -- the same 20,340 rows the
+# classifier and the clustering use. The rows dropped here have an empty
+# clean_abstract, so their text_for_model collapses to the title alone, and a
+# very short vector scores misleadingly high cosine similarity against anything.
+_df = _df.dropna(subset=["clean_abstract"]).reset_index(drop=True)
+
 _vectorizer = joblib.load(VECTORIZER_PATH)
 
 _df["text_for_model"] = (

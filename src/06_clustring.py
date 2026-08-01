@@ -15,6 +15,7 @@ from sklearn.decomposition import PCA
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 import warnings
+from pathlib import Path
 warnings.filterwarnings('ignore')
 
 # Set plotting style
