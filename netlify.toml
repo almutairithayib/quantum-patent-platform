@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build --prefix frontend"
+  publish = "frontend/dist"
+  functions = "netlify/functions"
+
+[context.production.environment]
+  NODE_VERSION = "18"
+
+[dev]
+  command = "npm run dev --prefix frontend"
