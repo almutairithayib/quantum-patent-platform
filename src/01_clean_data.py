@@ -1,24 +1,3 @@
-"""
-Data cleaning pipeline for the Quantum Patent Intelligence Platform.
-
-This is a direct extraction of the data-transformation logic from
-notebooks/Preparing_Data_v2.ipynb into a single runnable script. The
-transformation steps, function bodies, and mapping tables are
-unchanged from the notebook -- only the exploratory plots (sections 7
-and 9 in the notebook: histograms, bar charts) were left out, since
-they don't affect the output data and this script's job is only to
-produce the cleaned CSV.
-
-This script is the ONLY place that writes data/processed/quantum_patents_cleaned.csv --
-the notebook itself no longer saves its own copy (see the note at the
-end of Preparing_Data_v2.ipynb).
-
-Run:
-    python src/01_clean_data.py
-
-Input:  data/raw/quantum_patents_raw.csv
-Output: data/processed/quantum_patents_cleaned.csv
-"""
 import re
 from pathlib import Path
 
